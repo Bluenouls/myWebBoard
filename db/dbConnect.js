@@ -1,0 +1,15 @@
+//mysql 모듈 불러오기
+const mysql = require('mysql/promise');
+
+// DB 연결 설정 
+const dbConfig = {
+  host: process.env.DBHOST,
+  user: process.env.DBUSER,
+  password: process.env.DBPASSWORD,                             
+  database: process.env.DATABASE,
+  connectionLimit: 5
+};
+
+const connectionPool = mysql.createPool(dbConfig);   
+
+module.exports = connectionPool;
