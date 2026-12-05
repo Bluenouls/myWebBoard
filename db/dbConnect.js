@@ -1,5 +1,5 @@
 //mysql 모듈 불러오기
-const mysql = require('mysql/promise');
+const mysql = require('mysql2/promise');
 
 // DB 연결 설정 
 const dbConfig = {
