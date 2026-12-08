@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글보기</title>
+</head>
+<body>
+    <h1>글보기</h1>
+    <form name="'write" action="" method="post">
+        <table>
+            <tr>
+                <td>작성자</td>
+                <td><%= row.userid %></td>
+            </tr>
+            <tr>
+                <td>제목 :</td>
+                <td><%= row.title %></td>
+            </tr>
+             <tr>
+                <td>작성일 : </td>
+                <td><%= row.reg_date %></td>
+            </tr>
+            <tr>
+                <td>조회수</td>
+                <td><%= row.hit %></td>
+            </tr>
+             <tr>
+                <td>내용 :</td>
+                <td><%= nl2br(row.content) %></td>
+            </tr>
+        </table>
+        <talbe>
+            <tr>
+                <td>
+                    <a href="/board/edit/<%= row.idx %>">[수정]</a>
+                    <a href="/board/delete/<%= row.idx %>">[삭제]</a>
+                </td>
+                <td colspan ="2">
+                    <a href="/board/list">[글목록]</a>
+                </td>
+            </tr>
+        </talbe>
+    </form>
+</body>
+</html>
