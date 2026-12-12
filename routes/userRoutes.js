@@ -17,7 +17,7 @@ router.route('/reg')
     let dbConn = require('../db/dbConnect');
     //사용자 존재 여부 조회
     try{
-        let sql = `select * from user where userid= '${userid}'`;
+        let sql = `select * from user where userid='${userid}'`;
         let [rows] = await dbConn.query(sql);
         if(rows.length > 0) {
             console.error('중복 아이디');
@@ -59,7 +59,7 @@ router.route('/login')
     let dbConn = require('../db/dbConnect');
     //사용자 존재 여부 조회
     try{
-        let sql = `select * from user where userid= '${userid}' and passwd= password('${passwd}')`;
+        let sql = `select * from user where userid='${userid}' and passwd=password('${passwd}')`;
         let [rows] = await dbConn.query(sql);
         if(rows.length == 0) {
             console.error('로그인 실패');
@@ -68,7 +68,7 @@ router.route('/login')
         // 로그인 성공
         let name = rows[0].name; //name 값을 불러올 수 있음
         // 세션에 사용자 정보 저장
-        req.session.userid = userid;
+        req.session.userid = rows[0].userid;
         req.session.name = name;
         return res.render('login_res', {error: false, name: name});
     } catch(err){
@@ -87,4 +87,8 @@ router.route('/info')
     }
     return res.status(200).send(`사용자 정보 : ${userid} / ${name}`);
 })
+router.route('/logout')
+.get((req, res)=>{
+    req.session.destroy(()=> res.redirect('/users/login'));
+});
 module.exports = router;

@@ -1,0 +1,64 @@
+body {
+  width: 750px;
+  margin: 30px auto;
+  font-family: 'Malgun Gothic', sans-serif;
+  background-color: white;
+  color: blue;
+}
+
+h1 {
+  border-bottom: 2px solid blue;
+  padding-bottom: 8px;
+}
+
+.nav {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+th, td {
+  border: 1px solid blue;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: blue;
+  color: white;
+}
+
+input[type="text"], input[type="password"], textarea {
+  width: 98%;
+  padding: 6px;
+  border: 1px solid blue;
+  color: blue;
+  background-color: white;
+}
+
+input[type="submit"], input[type="reset"], button {
+  padding: 6px 12px;
+  margin-right: 5px;
+  background-color: blue;
+  color: white;
+  border: 1px solid blue;
+  cursor: pointer;
+}
+
+input[type="reset"], button[type="button"] {
+  background-color: white;
+  color: blue;
+}
+
+a {
+  color: blue;
+}
+
+a:hover {
+  text-decoration: none;
+}
